@@ -1,7 +1,12 @@
-"""Gráfico SVG determinístico: achados da demonstração, por tipo."""
+"""Gráfico SVG determinístico: achados da demonstração, por tipo.
+
+Identidade do redesenho: a porta circular do cofre (anel, ferrolhos e
+volante de cinco raios) desenhada atrás das barras, em aço e latão.
+"""
 
 from __future__ import annotations
 
+import math as _math
 from pathlib import Path
 
 from cofre import NOME, SLOGAN, relatorio_demo
@@ -35,6 +40,13 @@ def gerar_svg() -> str:
         'fill="none" stroke="#8a6d3b" stroke-width="2"/>',
         f'<rect x="22" y="22" width="{LARGURA - 44}" height="{ALTURA - 44}" '
         'fill="none" stroke="#4a4f55" stroke-width="1"/>',
+        # porta circular atrás das barras: anel, ferrolhos e volante
+        '<circle cx="688" cy="252" r="168" fill="#262a2f" stroke="#141619" '
+        'stroke-width="10" opacity="0.85"/>',
+        '<circle cx="688" cy="252" r="150" fill="none" stroke="#565c63" '
+        'stroke-width="3" opacity="0.8"/>',
+        '<circle cx="688" cy="252" r="112" fill="none" stroke="#454b52" '
+        'stroke-width="2" opacity="0.8"/>',
         f'<text x="{LARGURA // 2}" y="58" text-anchor="middle" '
         f'font-size="27" fill="#d8c690" letter-spacing="3">{_esc(NOME.upper())}</text>',
         f'<text x="{LARGURA // 2}" y="84" text-anchor="middle" '
@@ -43,6 +55,28 @@ def gerar_svg() -> str:
         'font-size="13" fill="#8f959c">achados da demonstração '
         '(segredos falsos), por tipo</text>',
     ]
+    for _k in range(10):  # ferrolhos radiais da porta
+        _a = _math.radians(_k * 36 + 18)
+        partes.append(
+            f'<circle cx="{688 + 150 * _math.cos(_a):.1f}" '
+            f'cy="{252 + 150 * _math.sin(_a):.1f}" r="7" fill="#6d7278" '
+            'stroke="#141619" stroke-width="2" opacity="0.9"/>')
+    for _k in range(5):  # raios do volante com maçanetas de latão
+        _a = _math.radians(_k * 72 - 90)
+        _x, _y = 688 + 96 * _math.cos(_a), 252 + 96 * _math.sin(_a)
+        partes.append(
+            f'<line x1="688" y1="252" x2="{_x:.1f}" y2="{_y:.1f}" '
+            'stroke="#565c63" stroke-width="13" stroke-linecap="round" '
+            'opacity="0.9"/>')
+        partes.append(
+            f'<circle cx="{_x:.1f}" cy="{_y:.1f}" r="13" fill="#a9853f" '
+            'stroke="#3a2f18" stroke-width="2.5" opacity="0.95"/>')
+    partes.append(
+        '<circle cx="688" cy="252" r="96" fill="none" stroke="#454b52" '
+        'stroke-width="15" opacity="0.9"/>')
+    partes.append(
+        '<circle cx="688" cy="252" r="30" fill="#b08d4f" '
+        'stroke="#3a2f18" stroke-width="3"/>')
     y = topo + 8
     for tipo, valor in itens:
         largura = max(6, round(largura_barra_max * valor / maior))
