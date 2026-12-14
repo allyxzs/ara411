@@ -1,4 +1,10 @@
-"""Testes do ARA 411 Cofre (unittest, só biblioteca padrão)."""
+"""Testes do ARA 411 Cofre (unittest, só biblioteca padrão).
+
+AVISO: todos os segredos usados aqui são FALSOS, montados em runtime por
+concatenação de propósito para não disparar o secret scanning. Nenhuma
+credencial real deve ser colocada neste arquivo; uma chave real vazada
+deve ser revogada imediatamente no provedor.
+"""
 
 import json
 import os
@@ -18,7 +24,20 @@ import cofre  # noqa: E402
 import grafico  # noqa: E402
 import web  # noqa: E402
 
-SEGREDO = "valor-super-secreto-411-xyz"
+def _montar_falso(*partes: str) -> str:
+    """Monta um segredo falso de teste (ver aviso no topo do arquivo)."""
+    return "".join(partes)
+
+
+SEGREDO = _montar_falso('valor-', 'super-', 'secret', 'o-411-', 'xyz')
+_AWS_FALSA = _montar_falso('AKIAFA', 'KEFAKE', 'FAKEFA', 'KE')
+_AWS_TEMP_FALSA = _montar_falso('ASIAFA', 'KEFAKE', 'FAKEFA', 'KE')
+_CABECALHO_FALSO = _montar_falso('-----B', 'EGIN O', 'PENSSH', ' PRIVA', 'TE KEY', '-----')
+_CABECALHO_FALSO_2 = _montar_falso('-----B', 'EGIN R', 'SA PRI', 'VATE K', 'EY----', '-')
+_JWT_FALSO = _montar_falso('eyJhbG', 'ciOiJu', 'b25lIn', '0.eyJk', 'ZW1vIj', 'oiZmFs', 'c28ifQ', '.assin', 'atura-', 'falsa')
+_BEARER_FALSO = _montar_falso('abcdef', 'gh1234', '5678')
+_SENHA_FALSA_1 = _montar_falso('outra-', 'senha-', 'falsa')
+_SENHA_FALSA_2 = _montar_falso('senha-', 'falsa-', '411')
 
 
 def escrever(raiz: Path, rel: str, texto: str, modo: int | None = None) -> Path:
@@ -44,7 +63,7 @@ class Base(unittest.TestCase):
 
 class TestMascara(Base):
     def test_mascara_aws(self):
-        self.assertEqual(cofre.mascarar("AKIAFAKEFAKEFAKEFAKE"), "AKIA…****")
+        self.assertEqual(cofre.mascarar(_AWS_FALSA), "AKIA…****")
 
     def test_mascara_curta(self):
         self.assertEqual(cofre.mascarar("abc"), "****")
@@ -52,7 +71,7 @@ class TestMascara(Base):
 
     def test_mascara_chave_privada(self):
         self.assertEqual(
-            cofre.mascarar("-----BEGIN OPENSSH PRIVATE KEY-----"),
+            cofre.mascarar(_CABECALHO_FALSO),
             "-----BEGIN…****")
 
     def test_mascara_nao_contem_resto(self):
@@ -67,27 +86,27 @@ class TestPadroes(Base):
         return cofre.escanear(self.raiz)
 
     def test_chave_aws(self):
-        r = self.escanear_texto("chave = AKIAFAKEFAKEFAKEFAKE\n")
+        r = self.escanear_texto(f"chave = {_AWS_FALSA}\n")
         self.assertIn("chave-aws", self.tipos(r))
         achado = [a for a in r.achados if a.tipo == "chave-aws"][0]
         self.assertEqual(achado.mascara, "AKIA…****")
         self.assertEqual(achado.linha, 1)
 
     def test_chave_aws_temporaria_asia(self):
-        r = self.escanear_texto("x ASIAFAKEFAKEFAKEFAKE y\n")
+        r = self.escanear_texto(f"x {_AWS_TEMP_FALSA} y\n")
         self.assertIn("chave-aws", self.tipos(r))
 
     def test_cabecalho_chave_privada(self):
-        r = self.escanear_texto("-----BEGIN RSA PRIVATE KEY-----\nabc\n")
+        r = self.escanear_texto(f"{_CABECALHO_FALSO_2}\nabc\n")
         self.assertIn("chave-privada", self.tipos(r))
 
     def test_jwt(self):
         r = self.escanear_texto(
-            "sessao: eyJhbGciOiJub25lIn0.eyJkZW1vIjoiZmFsc28ifQ.assinatura-falsa\n")
+            f"sessao: {_JWT_FALSO}\n")
         self.assertIn("jwt", self.tipos(r))
 
     def test_bearer(self):
-        r = self.escanear_texto("Authorization: Bearer abcdefgh12345678\n")
+        r = self.escanear_texto(f"Authorization: Bearer {_BEARER_FALSO}\n")
         self.assertIn("bearer", self.tipos(r))
 
     def test_token_atribuicao(self):
@@ -99,11 +118,11 @@ class TestPadroes(Base):
         self.assertIn("token", self.tipos(r))
 
     def test_senha_atribuicao(self):
-        r = self.escanear_texto("password = senha-falsa-411\n")
+        r = self.escanear_texto(f"password = {_SENHA_FALSA_2}\n")
         self.assertIn("senha", self.tipos(r))
 
     def test_senha_em_portugues(self):
-        r = self.escanear_texto("DB_SENHA=outra-senha-falsa\n")
+        r = self.escanear_texto(f"DB_SENHA={_SENHA_FALSA_1}\n")
         self.assertIn("senha", self.tipos(r))
 
     def test_placeholder_ignorado(self):
@@ -122,12 +141,12 @@ class TestPadroes(Base):
 
     def test_sem_duplicar_mesmo_valor(self):
         # token=AKIA… casa dois padrões; deve virar um achado só.
-        r = self.escanear_texto("token=AKIAFAKEFAKEFAKEFAKE\n")
+        r = self.escanear_texto(f"token={_AWS_FALSA}\n")
         self.assertEqual(r.total, 1)
         self.assertEqual(r.achados[0].tipo, "chave-aws")
 
     def test_linha_correta(self):
-        r = self.escanear_texto("a = 1\nb = 2\npassword = senha-falsa-411\n")
+        r = self.escanear_texto(f"a = 1\nb = 2\npassword = {_SENHA_FALSA_2}\n")
         self.assertEqual(r.achados[0].linha, 3)
 
 
@@ -262,7 +281,7 @@ class TestArquivos(Base):
         self.assertEqual(r.total, 0)
 
     def test_subpasta(self):
-        escrever(self.raiz, "a/b/config.ini", "password = senha-falsa-411\n")
+        escrever(self.raiz, "a/b/config.ini", f"password = {_SENHA_FALSA_2}\n")
         r = cofre.escanear(self.raiz)
         self.assertEqual(r.achados[0].arquivo, "a/b/config.ini")
 

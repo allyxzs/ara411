@@ -53,6 +53,13 @@ Detalhes que evitam alarme falso:
 `bin/ara411 demo` monta uma árvore embutida com segredos **falsos e
 óbvios**, audita e limpa a pasta temporária. Saída determinística:
 
+> **⚠️ Aviso:** as strings de demonstração e de teste deste projeto são
+> segredos **falsos**, montados em runtime por concatenação de propósito
+> para não disparar o secret scanning. Nenhuma credencial real deve ser
+> colocada neste repositório — e uma chave real vazada deve ser
+> **revogada imediatamente** no provedor (apagar o arquivo não basta,
+> pois ela continua no histórico).
+
 ```text
 == ARA 411 Cofre — demonstração com segredos falsos ==
 arquivos analisados: 7

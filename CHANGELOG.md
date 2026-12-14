@@ -1,5 +1,19 @@
 # Changelog — ARA 411 Cofre
 
+## 1.1.1 — 2026-12-14 (segredos falsos sem literal detectável)
+
+- As strings fictícias da demonstração e dos testes (chave AWS, JWT,
+  Bearer, cabeçalho de chave privada, tokens e senhas de exemplo) agora
+  são montadas em runtime por concatenação de pedaços, sem literal em
+  formato de credencial no código-fonte — para não disparar o secret
+  scanning do GitHub (alerta era falso positivo: nenhuma credencial real).
+- Aviso destacado no código (`src/cofre.py`, `tests/test_cofre.py`) e no
+  README: segredos de demonstração são falsos, nenhuma credencial real
+  deve ser colocada no repositório e chave real vazada deve ser revogada
+  imediatamente.
+- Comportamento idêntico: valores em runtime, saída da demo e árvore de
+  exemplo conferidos byte a byte; 73 testes verdes.
+
 ## 1.1.0 — 2026-12-14 (redesenho de interface)
 
 - A página vira um objeto só: porta circular de cofre de banco antigo na

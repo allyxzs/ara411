@@ -3,6 +3,11 @@
 Só biblioteca padrão do Python 3.12. Sem rede: lê uma pasta local e aponta
 onde há segredo mal guardado (arquivo:linha, tipo e máscara). O valor do
 segredo nunca entra no relatório — ele é descartado logo após a máscara.
+
+AVISO: as strings de demonstração deste módulo são segredos FALSOS,
+montados em runtime por concatenação de propósito para não disparar o
+secret scanning. Nenhuma credencial real deve ser colocada aqui; uma
+chave real vazada deve ser revogada imediatamente no provedor.
 """
 
 from __future__ import annotations
@@ -28,7 +33,7 @@ PADROES: list[tuple[str, str, re.Pattern[str]]] = [
     # (tipo, severidade, regex)
     ("chave-aws", "alta", re.compile(r"\b((?:AKIA|ASIA)[0-9A-Z]{16})\b")),
     ("chave-privada", "alta",
-     re.compile(r"(-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----)")),
+     re.compile(r"(-----BEGIN " r"(?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----)")),
     ("jwt", "alta",
      re.compile(r"\b(eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,})\b")),
     ("bearer", "alta",
@@ -405,16 +410,35 @@ def formatar_relatorio(relatorio: Relatorio, titulo: str | None = None) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Exemplo embutido (segredos FALSOS e óbvios, só para demonstração)
+# Exemplo embutido — AVISO: segredos FALSOS, só para demonstração
 # ---------------------------------------------------------------------------
+# As strings abaixo são segredos FALSOS e óbvios, montados em runtime por
+# concatenação de pedaços de propósito, para não disparar o secret
+# scanning do GitHub com literais em formato de credencial no código-fonte.
+# NENHUMA credencial real deve ser colocada aqui ou em qualquer arquivo
+# deste repositório. Se uma chave real vazar, revogue-a imediatamente no
+# provedor (apagar o arquivo não basta: ela continua no histórico).
+
+
+def _montar_falso(*partes: str) -> str:
+    """Monta um segredo falso de demonstração a partir de pedaços.
+
+    Existe só para os valores fictícios não aparecerem como literal em
+    formato de credencial no código-fonte (ver aviso acima).
+    """
+    return "".join(partes)
+
 
 SEGREDOS_FALSOS = [
-    "AKIAFAKEFAKEFAKEFAKE",
-    "token-falso-de-exemplo-4110",
-    "senha-falsa-de-exemplo-411",
-    "bearer-falso-de-exemplo-4110",
-    "eyJhbGciOiJub25lIn0.eyJkZW1vIjoiZmFsc28ifQ.assinatura-falsa-411",
+    _montar_falso('AKIAFA', 'KEFAKE', 'FAKEFA', 'KE'),
+    _montar_falso('token-', 'falso-', 'de-exe', 'mplo-4', '110'),
+    _montar_falso('senha-', 'falsa-', 'de-exe', 'mplo-4', '11'),
+    _montar_falso('bearer', '-falso', '-de-ex', 'emplo-', '4110'),
+    _montar_falso('eyJhbG', 'ciOiJu', 'b25lIn', '0.eyJk', 'ZW1vIj', 'oiZmFs', 'c28ifQ', '.assin', 'atura-', 'falsa-', '411'),
 ]
+
+_CABECALHO_CHAVE_FALSA = _montar_falso('-----B', 'EGIN O', 'PENSSH', ' PRIVA', 'TE KEY', '-----')
+_RODAPE_CHAVE_FALSA = _montar_falso('-----E', 'ND OPE', 'NSSH P', 'RIVATE', ' KEY--', '---')
 
 
 def montar_exemplo(raiz: Path) -> Path:
@@ -425,24 +449,26 @@ def montar_exemplo(raiz: Path) -> Path:
 
     (projeto / ".env").write_text(
         "# exemplo FALSO do ARA 411 — nenhum valor real aqui\n"
-        "AWS_ACCESS_KEY_ID=AKIAFAKEFAKEFAKEFAKE\n"
-        "API_TOKEN=token-falso-de-exemplo-4110\n", encoding="utf-8")
+        f"AWS_ACCESS_KEY_ID={SEGREDOS_FALSOS[0]}\n"
+        f"API_TOKEN={SEGREDOS_FALSOS[1]}\n", encoding="utf-8")
     (projeto / ".env.bak").write_text(
-        "# backup esquecido (falso)\nAPI_TOKEN=token-falso-de-exemplo-4110\n",
+        "# backup esquecido (falso)\n"
+        f"API_TOKEN={SEGREDOS_FALSOS[1]}\n",
         encoding="utf-8")
     (projeto / ".gitignore").write_text(
         "node_modules/\n__pycache__/\n", encoding="utf-8")
     (projeto / "config" / "settings.ini").write_text(
-        "[banco]\nhost = localhost\npassword = senha-falsa-de-exemplo-411\n"
-        "[api]\nauthorization = Bearer bearer-falso-de-exemplo-4110\n",
+        "[banco]\nhost = localhost\n"
+        f"password = {SEGREDOS_FALSOS[2]}\n"
+        f"[api]\nauthorization = Bearer {SEGREDOS_FALSOS[3]}\n",
         encoding="utf-8")
     (projeto / "config" / "app.json").write_text(
-        '{\n  "sessao": "eyJhbGciOiJub25lIn0.eyJkZW1vIjoiZmFsc28ifQ.'
-        'assinatura-falsa-411"\n}\n', encoding="utf-8")
+        '{\n  "sessao": "' + SEGREDOS_FALSOS[4] + '"\n}\n',
+        encoding="utf-8")
     (projeto / "chaves" / "id_rsa").write_text(
-        "-----BEGIN OPENSSH PRIVATE KEY-----\n"
+        _CABECALHO_CHAVE_FALSA + "\n"
         "material-falso-de-exemplo-sem-valor-nenhum\n"
-        "-----END OPENSSH PRIVATE KEY-----\n", encoding="utf-8")
+        + _RODAPE_CHAVE_FALSA + "\n", encoding="utf-8")
     (projeto / "README.md").write_text(
         "# projeto-exemplo\n\nÁrvore falsa do ARA 411 Cofre.\n",
         encoding="utf-8")
