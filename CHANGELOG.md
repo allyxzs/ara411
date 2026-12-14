@@ -1,0 +1,17 @@
+# Changelog — ARA 411 Cofre
+
+## 1.0.0 — 2026-12-14
+
+- Primeira versão: auditoria local de configuração e segredos em repouso,
+  em Python 3.12 só com a biblioteca padrão, sem rede.
+- CLI `bin/ara411` com `demo`, `scan <pasta> [--json]`, `serve`,
+  `grafico` e `help`.
+- Detecta `.env` versionável, chaves AWS, cabeçalho de chave privada,
+  JWT, `Bearer`, `token=`/`password=` e afins, permissões frouxas em
+  arquivos sensíveis, `.gitignore` ausente/incompleto e backups de
+  configuração esquecidos.
+- Valores nunca são impressos: só arquivo:linha, tipo e máscara.
+- Interface web local em `127.0.0.1:4110` (cofre de banco antigo, aço
+  escovado e mostrador de combinação) com API JSON 200/400/404/405.
+- Demonstração embutida com segredos falsos e óbvios; gráfico SVG
+  determinístico gerado a partir dela.
