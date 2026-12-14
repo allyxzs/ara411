@@ -1,10 +1,10 @@
 # ARA 411 Cofre
 
-<p align="center"><img src="assets/logo.svg" alt="Logo do ARA 411 Cofre: mostrador de combinação de cofre antigo em latão sobre aço escuro" width="180"></p>
+<p align="center"><img src="assets/logo.svg" alt="Logo do ARA 411 Cofre: porta circular de cofre antigo com volante de cinco raios e maçanetas de latão" width="180"></p>
 
 <p align="center"><strong>Segredo em repouso, trancado de verdade.</strong></p>
 
-<p align="center"><img src="assets/demo.gif" alt="Demonstração do ARA 411 Cofre: o mostrador gira e os achados mascarados entram no livro de registro" width="820"></p>
+<p align="center"><img src="assets/demo.gif" alt="Demonstração do ARA 411 Cofre: o volante gira, os ferrolhos recolhem, a porta circular abre e a câmara iluminada revela os achados mascarados no livro de registro" width="820"></p>
 
 Auditoria **local** de configuração e segredos em repouso, em Python 3.12
 só com a biblioteca padrão. Aponte para uma pasta e o Cofre diz onde há
@@ -16,7 +16,7 @@ O valor do segredo **nunca é impresso** — nem no terminal, nem no JSON,
 nem na interface web. Cada achado traz só `arquivo:linha`, tipo,
 severidade e uma máscara curta (por exemplo `AKIA…****`).
 
-![Interface do Cofre: porta de cofre antigo em aço escovado, mostrador de combinação à esquerda e livro de registro com achados mascarados à direita](assets/print.png)
+![Interface do Cofre com a porta circular aberta na dobradiça: câmara iluminada, prateleiras de caixas de arquivo e a folha do livro de registro com achados mascarados](assets/print.png)
 
 ## O que ele procura
 
@@ -101,8 +101,14 @@ pasta inválida.
 
 ## Interface web e API
 
-`./bin/ara411 serve` sobe a interface do cofre — aço escovado, placa de
-latão e mostrador de combinação que gira até o risco encontrado —
+`./bin/ara411 serve` sobe a interface do cofre: uma **porta circular de
+banco antigo** na parede de pedra, com rebites, ferrolhos, placa gravada
+em arco, mostrador de combinação e um **volante de cinco raios** no
+centro. Arraste o volante (ou clique nele, ou foque e aperte Enter) e ele
+gira, os ferrolhos recolhem e a porta abre na dobradiça, revelando a
+câmara iluminada com a folha do livro de registro — achados mascarados,
+carimbo com o veredito e o risco. Os botões do console de latão sob o vão
+fazem o mesmo sem arrasto, e há botão para fechar a porta de novo.
 **somente em `127.0.0.1:4110`** (`--port N` muda a porta, nunca o host).
 
 | Rota | Método | Resposta |
