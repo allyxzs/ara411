@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" font-family="Georgia, serif">
+  <rect width="240" height="240" rx="22" fill="#262a2f"/>
+  <rect x="10" y="10" width="220" height="220" rx="16" fill="none" stroke="#555b62" stroke-width="3"/>
+  <circle cx="34" cy="34" r="6" fill="#6a7078"/>
+  <circle cx="206" cy="34" r="6" fill="#6a7078"/>
+  <circle cx="34" cy="206" r="6" fill="#6a7078"/>
+  <circle cx="206" cy="206" r="6" fill="#6a7078"/>
+  <circle cx="120" cy="108" r="72" fill="#2c3036" stroke="#17191d" stroke-width="6"/>
+  <circle cx="120" cy="108" r="63" fill="none" stroke="#6a7078" stroke-width="2"/>
+  <g stroke="#8f959c" stroke-width="2">
+    <line x1="120" y1="42" x2="120" y2="54"/>
+    <line x1="166" y1="62" x2="158" y2="72"/>
+    <line x1="186" y1="108" x2="174" y2="108"/>
+    <line x1="166" y1="154" x2="158" y2="144"/>
+    <line x1="120" y1="174" x2="120" y2="162"/>
+    <line x1="74" y1="154" x2="82" y2="144"/>
+    <line x1="54" y1="108" x2="66" y2="108"/>
+    <line x1="74" y1="62" x2="82" y2="72"/>
+  </g>
+  <g font-family="monospace" font-size="13" fill="#d8c690" text-anchor="middle">
+    <text x="120" y="72">0</text>
+    <text x="168" y="112">15</text>
+    <text x="120" y="156">30</text>
+    <text x="72" y="112">45</text>
+  </g>
+  <polygon points="112,26 128,26 120,40" fill="#d8c690"/>
+  <circle cx="120" cy="108" r="27" fill="#b08d4f" stroke="#3a2f18" stroke-width="3"/>
+  <ellipse cx="110" cy="98" rx="10" ry="7" fill="#e8d9a8"/>
+  <line x1="120" y1="108" x2="134" y2="90" stroke="#2c2412" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="212" text-anchor="middle" font-size="19" letter-spacing="4" fill="#e3cf96">ARA 411</text>
+</svg>

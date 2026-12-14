@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460" font-family="Georgia, serif">
+<rect width="820" height="460" fill="#23262a"/>
+<rect x="14" y="14" width="792" height="432" fill="none" stroke="#8a6d3b" stroke-width="2"/>
+<rect x="22" y="22" width="776" height="416" fill="none" stroke="#4a4f55" stroke-width="1"/>
+<text x="410" y="58" text-anchor="middle" font-size="27" fill="#d8c690" letter-spacing="3">ARA 411 COFRE</text>
+<text x="410" y="84" text-anchor="middle" font-size="15" font-style="italic" fill="#b9bec4">Segredo em repouso, trancado de verdade.</text>
+<text x="410" y="106" text-anchor="middle" font-size="13" fill="#8f959c">achados da demonstração (segredos falsos), por tipo</text>
+<text x="218" y="127" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">permissao-frouxa</text>
+<rect x="230" y="112" width="500" height="19" fill="#b08d4f"/>
+<rect x="230" y="112" width="500" height="7" fill="#d8c690"/>
+<text x="740" y="127" font-size="15" fill="#e8e2d2">2</text>
+<text x="218" y="152" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">token</text>
+<rect x="230" y="137" width="500" height="19" fill="#b08d4f"/>
+<rect x="230" y="137" width="500" height="7" fill="#d8c690"/>
+<text x="740" y="152" font-size="15" fill="#e8e2d2">2</text>
+<text x="218" y="177" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">backup-de-config</text>
+<rect x="230" y="162" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="162" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="177" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="202" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">bearer</text>
+<rect x="230" y="187" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="187" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="202" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="227" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">chave-aws</text>
+<rect x="230" y="212" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="212" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="227" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="252" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">chave-privada</text>
+<rect x="230" y="237" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="237" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="252" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="277" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">env-versionavel</text>
+<rect x="230" y="262" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="262" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="277" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="302" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">gitignore-incompleto</text>
+<rect x="230" y="287" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="287" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="302" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="327" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">jwt</text>
+<rect x="230" y="312" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="312" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="327" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="352" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">senha</text>
+<rect x="230" y="337" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="337" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="352" font-size="15" fill="#e8e2d2">1</text>
+<text x="218" y="377" text-anchor="end" font-size="14" fill="#d7dade" font-family="monospace">sensivel-versionavel</text>
+<rect x="230" y="362" width="250" height="19" fill="#b08d4f"/>
+<rect x="230" y="362" width="250" height="7" fill="#d8c690"/>
+<text x="490" y="377" font-size="15" fill="#e8e2d2">1</text>
+<text x="410" y="426" text-anchor="middle" font-size="14" fill="#b9bec4">total 13 achados · alta 12 · média 1 · baixa 0 · risco 100/100 · valores sempre mascarados</text>
+</svg>
